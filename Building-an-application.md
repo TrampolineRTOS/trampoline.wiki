@@ -13,11 +13,13 @@ The picture below shows the building process of the executable of an application
 
 To avoid to define by hand the structures used by the RTOS, a dedicated language, [OIL](http://portal.osek-vdx.org/files/pdf/specs/oil25.pdf). OIL is a simple language to define the objects of the application: tasks, resources, events, messages, ... The following OIL snippet describe a task with priority 20, which is not activated when the OS is started (AUTOSTART attribute), which can be preempted (SCHEDULE attribute) and needs 256 bytes of stack.
 
-'''
+```
 TASK periodicTask {
-  PRIORITY = 2 0 ;
+  PRIORITY = 20 ;
   AUTOSTART = FALSE;
   SCHEDULE = FULL;
-  STACKSIZE = 2 5 6 ;
+  STACKSIZE = 256 ;
 };
-'''
+```
+
+From this description, an OIL compiler (goil for Trampoline) generates data structures, code and compile and link scripts. The OIL compiler verify the coherency of the described software architecture, compute automatically some values like the ceiling priority of resources or event masks. The OIL compiler uses a set of templates. This allow to add a new hardware target without modifying the OIL compiler. Adding templates to generate additional files is possible too. 
