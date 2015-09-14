@@ -1,5 +1,3 @@
-# Building an application
-
 Trampoline is a static configuration RTOS. All data structures used by Trampoline are created and initialized before the compilation. A part of the RTOS is generated according to the specific requirements of the application. On the other hand an application can't create objects dynamically (tasks, alarms, ...).
 
 This approach has many assets:
