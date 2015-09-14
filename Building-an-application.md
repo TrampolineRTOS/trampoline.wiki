@@ -13,10 +13,10 @@ To avoid to define by hand the structures used by the RTOS, a dedicated language
 
 ```
 TASK periodicTask {
-  PRIORITY = 20 ;
+  PRIORITY = 20;
   AUTOSTART = FALSE;
   SCHEDULE = FULL;
-  STACKSIZE = 256 ;
+  STACKSIZE = 256;
 };
 ```
 
