@@ -1,3 +1,3 @@
 * [[Home|Home]]
 * [[Building an application|Building-an-application]]
- * [[Python based build system|Application-Build-system]]
+ * [[Python based build|Application-Build-system]]
