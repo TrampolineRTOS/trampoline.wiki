@@ -8,7 +8,7 @@ The application you are going to build must be described using the OIL language.
 
 ## The `IMPLEMENTATION`
 
-The `IMPLEMENTATION` part is mainly used to set default values for attributes of application objects. For instance the following declaration sets a default stack size to 50 bytes and set the default counter to `SystemCounter` for all alarms.
+The `IMPLEMENTATION` part is mainly used to set default values for attributes of application objects. For instance the following declaration sets a default stack size to 50 bytes.
 
 ```
 IMPLEMENTATION myAppDefaults {
@@ -20,6 +20,5 @@ IMPLEMENTATION myAppDefaults {
 
 ## The `CPU`
 
-The `CPU` part is used to describe the application. In this part, each object is declared with its attributes. Available objects are `OS`, `TASK`, `ISR`, `RESOURCE`, `ALARM`, `COUNTER`, 
+The `CPU` part is used to describe the application. In this part, each object is declared with its attributes. Available objects are `OS`, `TASK`, `ISR`, `RESOURCE`, `ALARM`, `COUNTER`, `APPMODE`, `EVENT` and `MESSAGE`for OSEK/VDX. AUTOSAR adds `SCHEDULETABLE`, `IOC` and `APPLICATION`.
 
-... to be continued
