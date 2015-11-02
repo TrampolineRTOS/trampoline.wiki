@@ -5,27 +5,21 @@ A new build system using python has been added recently. It will coexist with th
 Using the new system is quite simple. Locate the BUILD object in the OS object of your OIL file. You should have something like that (example taken from `examples/cortex/armv7/stm32f407/stm32f4discovery/readbutton_isr`):
 
 ```
-BUILD = TRUE {
-  TRAMPOLINE_BASE_PATH = "../../../../..";
-  APP_SRC = "readbutton_isr.c";
-  APP_NAME = "readbutton_isr_exe";
-  CFLAGS  = "-g -O0 -Wall -Wno-unused-but-set-variable -Wformat";
-  CFLAGS = "-std=c99 -mcpu=cortex-m4 -Wmissing-field-initializers";
-  CFLAGS = "-mthumb -mfloat-abi=soft -mfpu=fpv4-sp-d16 -nostartfiles";
-  ASFLAGS = "-g -Wall -mcpu=cortex-m4 -mthumb --fatal-warnings";
-  ASFLAGS = "-mfloat-abi=soft -mfpu=fpv4-sp-d16";
-  LDFLAGS = "--fatal-warnings --warn-common --no-undefined";
-  LDFLAGS = "-L/usr/local/dev-arm/i386-Darwin-arm-gcc-4.9.2/arm-eabi/lib/thumb";
-  LDFLAGS = "-lc -L/usr/local/dev-arm/i386-Darwin-arm-gcc-4.9.2/lib/gcc/arm-eabi/4.9.2";
-  LDFLAGS = "-lgcc -Map=readbutton_isr.map";
-  COMPILER = "arm-eabi-gcc";
-  ASSEMBLER = "arm-eabi-as";
-  LINKER = "arm-eabi-ld";
-  COPIER = "arm-eabi-objcopy";
-};
+    BUILD = TRUE {
+      TRAMPOLINE_BASE_PATH = "../../../../../..";
+      APP_SRC = "readbutton_isr.c";
+      APP_NAME = "readbutton_isr_exe";
+      CFLAGS  = "-O0"; 
+      LDFLAGS = "-Map=readbutton_isr.map";
+      COMPILER = "arm-none-eabi-gcc";
+      ASSEMBLER = "arm-none-eabi-as";
+      LINKER = "arm-none-eabi-ld";
+      COPIER = "arm-none-eabi-objcopy";
+      SYSTEM = PYTHON;
+    };
 ```
 
-And add a `SYSTEM = PYTHON;` inside the BUILD object.
+Attribute `SYSTEM = PYTHON;` inside the BUILD object set the build system to Python.
 
 ## Run goil
 
@@ -75,6 +69,45 @@ Additional files may be generated for a target: interrupt handlers, macros to ac
 ```
 
 These files will be generated in the project directory.
+
+## Adding libraries as sources
+
+Libraries are supported as long as libraries dependancies. A library is described by a LIBRARY OIL object. These objects are defined in the config.oil files along the target path. A LIBRARY object has the name of the library and the following attributes:
+* `PATH` sets the relative path of the library from the `machines/` directory;
+* `CHEADER` gives the name of the C Header files to be included to use the library. A `#include`for this file is added in the `tpl_os.h` generated file. More than one can be set; 
+* `CPPHEADER` gives the name of the C++ Header files to be included to use the library. A `#include`for this file is added in the `tpl_os.h` generated file and protected by a `#ifdef __cplusplus`. More than one can be set;
+* `CFILE` gives the name of a C file to be compiled. More than one can be set;
+* `CPPFILE` gives the name of a C++ file to be compiled. More than one can be set;
+* `ASFILE` gives the name of a assembly source file to be assembled. More than one can be set;
+* `NEEDS` gives the name of a library. More than one can be set. These are libraries the current library depends on.
+
+For instance, library `LiquidCrystalFast` depends on library `Print` and library `Print` depends on library `WString`. These library are declared as follow:
+
+```
+  LIBRARY WString {
+    PATH = "cortex/armv7/mk20dx256/teensy31/libraries/WString";
+    CPPHEADER = "WString.h";
+    CPPFILE = "WString.cpp";
+  };
+
+  LIBRARY Print {
+    NEEDS = WString; /* Print depends on WString */
+    PATH = "cortex/armv7/mk20dx256/teensy31/libraries/Print";
+    CPPHEADER = "Print.h";
+    CPPFILE = "Print.cpp";
+  };
+
+  LIBRARY LiquidCrystalFast {
+    NEEDS = Print;  /* LiquidCrystalFast depends on Print */
+    PATH = "cortex/armv7/mk20dx256/teensy31/libraries/LiquidCrystalFast";
+    CPPHEADER = "LiquidCrystalFast.h";
+    CPPFILE = "LiquidCrystalFast.cpp";
+  };
+```
+
+Putting a `LIBRARY = LiquidCrystalFast;` in the build object of an application to use the LCD leads to the following:
+* Since LiquidCrystalFast depends on Print and Print depends on WString, LiquidCrystalFast, Print and WString sources files are added to the project;
+* `LiquidCrystalFast.h` is included in `tpl_os.h`.
 
 ## Adding post-build command to a goal
 
