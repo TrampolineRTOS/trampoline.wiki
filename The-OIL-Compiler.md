@@ -13,4 +13,53 @@ Suppose for instance you want to count the number of tasks declared in an oil fi
 println [TASK length]
 ```
 
-In this case, `goil` would be invoked with the `--root=taskcount` or `-r= taskcount` option.
+In this case, `goil` would be invoked with the `--root=taskcount` or `-r=taskcount` option.
+
+## -o, --option
+
+This option can be use to pass a set of options to the templates. Passed options are a list of _key_=_value_ separated by a `,`. For instance let's suppose we want to pass options A and B with values 1 and 2. We would write `-o='A=1,B=2'`. _key_ is any identifier matching the C naming rules. _value_ may be
+* an identifier;
+* a string delimited by a pair of `"`;
+* a signed or unsigned integer number;
+* a floating point number;
+* a list of any of the above. A list starts with a `(` and ends with a `)`. It contains values separated by `,`. 
+
+### Example
+
+The following `-o='ID=identifier, STR="a string", INT=1, SINT=-5, FLOAT=3.14159, SFLOAT=-10.5, LIST=(1,-1,2.7,-10,"hello world",maybe)'` passes options `ID` with value `"identifier"`, `STR` with value `"a string"`, `INT` with value `1`, `SINT` with value `-5`, `FLOAT` with value `3.14159`, `SFLOAT` with value `-10.5` and `LIST` with value `(1,-1,2.7,-10,"hello world",maybe)`.
+
+On the templates side, a PASSEDOPTIONS variable is available. This variable is a map/struct where the keys are  the options. For instance, with the previous example, the PASSEDOPTIONS variable has the following content (printed with the `display` insruction) :
+```
+PASSEDOPTIONS (...) : struct
+    FLOAT:
+        3.14159
+    ID:
+        "identifier"
+    INT:
+        1
+    LIST:
+        item at 0:
+            VALUE:
+                1
+        item at 1:
+            VALUE:
+                -1
+        item at 2:
+            VALUE:
+                2.7
+        item at 3:
+            VALUE:
+                -10
+        item at 4:
+            VALUE:
+                "hello world"
+        item at 5:
+            VALUE:
+                "maybe"
+    SFLOAT:
+        -10.5
+    SINT:
+        -5
+    STR:
+        "a string"
+```
