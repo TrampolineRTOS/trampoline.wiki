@@ -2,14 +2,14 @@
 
 ## -r, --root
 
-By default, after having parsed an oil file, `goil` executes the `root.goilTemplate` template which is located in the templates directory. It is possible to specify another template file by using the --root option. The template file has to be located in the templates directory. This allows to perform custom computations on the abstract syntax tree of the oil file.
+By default, after having parsed an oil file, `goil` executes the `root.goilTemplate` template which is located in the templates directory. It is possible to specify another template file by using the --root option. The template file has to be located in the templates directory. This allows to perform custom computations on the abstract syntax tree of the oil file. The file must begin with the version of goil in the text part of the template. 
 
 ### example
 
 Suppose for instance you want to count the number of tasks declared in an oil file. On the templates side, this information is the number of objects in the TASK list. So we could add a `taskcount.goilTemplate` file with the following content:
 
 ```
-%
+2.1.24% # goil version needed 
 println [TASK length]
 ```
 
