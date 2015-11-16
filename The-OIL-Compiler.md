@@ -2,7 +2,7 @@
 
 ## -r, --root
 
-By default, after having parsed an oil file, `goil` executes the `root.goilTemplate` template which is located in the templates directory. It is possible to specify another template file by using the --root option. The template file has to be located in the templates directory. This allows to perform custom computations on the abstract syntax tree of the oil file. The file must begin with the version of goil in the text part of the template. 
+By default, after having parsed an oil file, `goil` executes the `root.goilTemplate` template which is located in the templates directory. It is possible to specify another template file by using the --root option. The template file has to be located in the templates directory. This allows to perform custom computations on the abstract syntax tree of the oil file. With goil 2.1.24, the templates root file must begin with the version of goil in the text part of the template. 
 
 ### example
 
