@@ -25,7 +25,7 @@ appropriate templates along the same path in the subdirectories of the `template
 
 Set the path to the templates directory. Alternatively, the `GOIL_TEMPLATES` environment variable can be set. If the `--templates` option is set, goil looks for templates at this path.
 If not, it looks for templates at the path contained in the
-GOIL_TEMPLATES environment variable if it is set. If no templates
+`GOIL_TEMPLATES` environment variable if it is set. If no templates
 directory path is set, goil emits an error.
 
 ## -r, --root
