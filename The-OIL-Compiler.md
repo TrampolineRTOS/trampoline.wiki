@@ -1,5 +1,26 @@
 # Command line options
 
+## --help
+
+Print a summary of the available options. 
+
+## --version
+
+Print the version of goil. 
+
+## --log-file
+
+Generate a goil.log file containing the a log of the compilation. The contents
+of the log file depends on the code generation templates.
+
+## -t, --target
+
+Set the target platform. A target platform is a subpath of the machines and
+the templates/code directory. For example `cortex/armv7/stm32f407/stm32f4discovery`
+is a target platforms. Here the first component is the instruction set family for the platform.
+In our exemple, the cortex instruction set family. The second component is the instruction set, here  armv7. The third component is the microcontroller, here the ST Microelectronics STM32F407. The last one is the board, here the  Discovery board from ST Microelectronics. goil uses the
+appropriate templates along the same path in the subdirectories of the `templates` directory and uses the code specific to the target in the `machines` directory.
+
 ## -r, --root
 
 By default, after having parsed an oil file, `goil` executes the `root.goilTemplate` template which is located in the templates directory. It is possible to specify another template file by using the --root option. The template file has to be located in the templates directory. This allows to perform custom computations on the abstract syntax tree of the oil file. With goil 2.1.24, the templates root file must begin with the version of goil in the text part of the template. 
