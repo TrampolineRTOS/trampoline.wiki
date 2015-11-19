@@ -1,3 +1,11 @@
+# How to compile goil
+
+The following platform are supported: Mac OS X, Linux 32 and 64 bits, Windows.
+
+## Mac OS X
+
+Go in the `goil/makefile-macosx`. Type `./build.py`. The command builds 2 versions: goil and goil-debug. The first one should be used. The second one performs more internal checking and is used for debugging purpose.
+
 # Command line options
 
 Updated for goil 2.1.24
