@@ -1,5 +1,7 @@
 # Command line options
 
+Updated for goil 2.1.24
+
 ## --help
 
 Print a summary of the available options. 
@@ -12,6 +14,10 @@ Print the version of goil.
 
 Generate a goil.log file containing the a log of the compilation. The contents
 of the log file depends on the code generation templates.
+
+## --warn-multiple
+
+Emit a warning if an object not defined for the first time in the implementation does not have the same multiple attribute as in the first definition.
 
 ## -t, --target
 
@@ -27,6 +33,14 @@ Set the path to the templates directory. Alternatively, the `GOIL_TEMPLATES` env
 If not, it looks for templates at the path contained in the
 `GOIL_TEMPLATES` environment variable if it is set. If no templates
 directory path is set, goil emits an error.
+
+## -c=string, --config=string
+                     
+Specifies the OIL config file used by goil. By default goil loads the `config.oil` files and the `config<version>.oil` files found along the target path.
+
+## -p=string, --project=string
+
+Specifies the project directory where the generated files are put. By default, the project directory is the name of the oil file, without the .oil extension.
 
 ## -r, --root
 
