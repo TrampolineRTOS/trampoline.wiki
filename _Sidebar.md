@@ -1,5 +1,6 @@
 * [[Home|Home]]
 * [[Building an application|Building-an-application]]
  * [[The OIL language|OIL-language]]
+  *[[The OS Object|The-OS-Object]]
  * [[The OIL compiler|The-OIL-Compiler]]
  * [[Python based build|Application-Build-system]]
