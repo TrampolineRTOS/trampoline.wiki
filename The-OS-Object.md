@@ -28,4 +28,7 @@ FUNC(void, OS_CODE) ShutdownHook(CONST(StatusType, AUTOMATIC) error)
 where the `error` argument is the value given to the `ShutdownOS` service call.
 
 ## `USEGETSERVICEID`
-When this boolean attribute is set to true, the `OSErrorGetServiceId()` macro may be used to get the identifier of the current service being called. Usually the macro is used in the `ErrorHook` (see below)
+When this boolean attribute is set to `TRUE`, the `OSErrorGetServiceId()` macro may be used to get the identifier of the current service being called. Usually the macro is used in the `ErrorHook` (see below). Outside the `ErrorHook`, `OSErrorGetServiceId()` returns the identifier of the last service used. Before calling any service, the returned value is undefined.
+
+## `USEPARAMETERACCESS`
+When this boolean attribute is set to `TRUE`, macros allowing to get the arguments of services are made available. Usually these macros are used in the `ErrorHook` (see below). Outside the `ErrorHook` these macros return the arguments of the last service used. Before calling any service, the returned values are undefined.

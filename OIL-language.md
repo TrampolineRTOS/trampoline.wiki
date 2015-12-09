@@ -20,7 +20,5 @@ IMPLEMENTATION myAppDefaults {
 
 ## The `CPU`
 
-The `CPU` part is used to describe the application. In this part, each object is declared with its attributes. Available objects are `OS`, `TASK`, `ISR`, `RESOURCE`, `ALARM`, `COUNTER`, `APPMODE`, `EVENT` and `MESSAGE`for OSEK/VDX. AUTOSAR adds `SCHEDULETABLE`, `IOC` and `APPLICATION`.
-
-### The `OS` object
+The `CPU` part is used to describe the application. In this part, each object is declared with its attributes. Available objects are [[`OS`|The-OS-Object]], `TASK`, `ISR`, `RESOURCE`, `ALARM`, `COUNTER`, `APPMODE`, `EVENT` and `MESSAGE`for OSEK/VDX. AUTOSAR adds `SCHEDULETABLE`, `IOC` and `APPLICATION`.
 
