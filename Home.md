@@ -4,4 +4,4 @@ Trampoline is a Real Time Operating System (RTOS) which is developed by the Real
 
 ![CC BY-NC 3.0 license, Josef Ek.](wiki/Trampoline_Beaver_by_FancyFerret.jpg)
 
-CC BY-NC 3.0 li- cense, Josef Ek. Original at [the author site](http://fancyferret.deviantart.com/art/Trampoline-Beaver-166211545)
+CC BY-NC 3.0 license, Josef Ek. Original at [the author site](http://fancyferret.deviantart.com/art/Trampoline-Beaver-166211545)
