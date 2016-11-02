@@ -9,7 +9,7 @@ The picture below shows the building process of the executable of an application
 
 ![Building process of Trampoline](https://github.com/TrampolineRTOS/trampoline/blob/master/documentation/wiki-media/img/building.png)
 
-To avoid to define by hand the structures used by the RTOS, a dedicated language, [OIL](http://portal.osek-vdx.org/files/pdf/specs/oil25.pdf). OIL is a simple language to define the objects of the application: tasks, resources, events, messages, ... The following OIL snippet describe a task with priority 20, which is not activated when the OS is started (AUTOSTART attribute), which can be preempted (SCHEDULE attribute) and needs 256 bytes of stack.
+To avoid to define by hand the structures used by the RTOS, a dedicated language, [OIL](http://trampoline.rts-software.org/bin/oil25.pdf) is used. OIL is a simple language to define the objects of the application: tasks, resources, events, messages, ... The following OIL snippet describe a task with priority 20, which is not activated when the OS is started (AUTOSTART attribute), which can be preempted (SCHEDULE attribute) and needs 256 bytes of stack.
 
 ```
 TASK periodicTask {
