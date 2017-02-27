@@ -1,4 +1,4 @@
-A new build system using python has been added recently. It is based on a [Python script written by Pierre Molinaro](https://github.com/pierremolinaro/python-makefile). It will coexist with the system using make for some time and will replace it eventually. **Currently the new build system works with the cortex targets and PowerPC targets only. Il will be extended to the other targets soon**.
+A new build system using python has been added recently. It is based on a [Python script written by Pierre Molinaro](https://github.com/pierremolinaro/python-makefile). It will coexist with the system using make for some time and will replace it eventually. **Currently the new build system works with the cortex targets and PowerPC targets only. It will be extended to the other targets soon**.
 
 # How to use the new build system
 
