@@ -23,3 +23,26 @@ An autostart task activates a lower or equal priority task. No preemption occurs
 * EXTENDED: **2.77µs**
 * STANDARD: **2.72µs**
 
+### Greater priority task
+
+An autostart task activates a higher priority task. A preemption occurs. A GPIO output is switched on just before ActivateTask, A second GPIO output is switched on at start of the activated task.
+
+* EXTENDED: **5.02µs**
+* STANDARD: **5.01µs**
+
+## SetEvent
+
+### Non waiting task
+
+A higher priority AUTOSTART task sets an event to a lower priority AUTOSTART extended task. the extended task is READY but has not yet run, so it is not waiting for an event. A GPIO output is switched on just before SetEvent, A second GPIO output is switched on just after SetEvent.
+
+* EXTENDED: **2.02µs**
+* STANDARD: **1.74µs**
+
+### Waiting lower priority task
+
+A higher priority task sets an event to a lower priority extended task. the extended task is WAITING. A GPIO output is switched on just before SetEvent, A second GPIO output is switched on just after SetEvent.
+
+* EXTENDED: **3.25µs**
+* STANDARD: **3.09µs**
+
