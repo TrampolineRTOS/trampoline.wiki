@@ -41,8 +41,15 @@ A higher priority AUTOSTART task sets an event to a lower priority AUTOSTART ext
 
 ### Waiting lower priority task
 
-A higher priority task sets an event to a lower priority extended task. the extended task is WAITING. A GPIO output is switched on just before SetEvent, A second GPIO output is switched on just after SetEvent.
+A higher priority task sets an event to a lower priority extended task. the extended task is WAITING. No preemption occurs. A GPIO output is switched on just before SetEvent, A second GPIO output is switched on just after SetEvent.
 
 * EXTENDED: **3.25µs**
 * STANDARD: **3.09µs**
+
+### Waiting higher priority task
+
+A lower priority task sets an event to a higher priority extended task. the extended task is WAITING. A preemption occurs. A GPIO output is switched on just before SetEvent, A second GPIO output is switched on juste after the WaitEvent.
+
+* EXTENDED: **5.27µs**
+* STANDARD: **4.98µs**
 
