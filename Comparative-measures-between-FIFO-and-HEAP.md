@@ -21,6 +21,7 @@ Similar to the previous one but with 10 auto-start Tasks with lower priority tha
 
 * HEAP: **13.44µs**
 * FIFO: **9.52µs**
+* FIFO/HEAP: **10.76µs**
 
 ## ActivateTask
 
